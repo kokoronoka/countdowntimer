@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZÉLL-V NMN Plus — Launch Countdown</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ZÉLL-V NMN Plus launches soon. Countdown to launch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root {
+  --ink:       #050106;
+  --deep:      #0d0714;
+
+  --violet:    #7b3fe4;
+  --violet-mid:#9d6dff;
+  --lavender:  #c4a6ff;
+
+  --gold:      #d4af6a;
+  --cream:     #e8caa0;
+
+  --bone:      #f7f4fb;
+  --mist:      #b7abc9;
+  --faint:     #7a6e8f;
+
+  --display:   'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans:      'DM Sans', system-ui, sans-serif;
+  --mono:      'Space Mono', 'Courier New', monospace;
+}
+
+* , *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Atmospheric backdrop — no image asset needed */
+.bg {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 20%, rgba(123,63,228,.35), transparent 65%),
+    radial-gradient(ellipse 45% 40% at 85% 80%, rgba(212,175,106,.14), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 10% 85%, rgba(157,109,255,.14), transparent 60%),
+    var(--ink);
+}
+.bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(5,1,6,0) 0%, rgba(5,1,6,.65) 100%);
+}
+
+.stage {
+  position: relative; z-index: 2;
+  width: 100%;
+  max-width: 640px;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+  text-align: center;
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  letter-spacing: .08em;
+  color: var(--bone);
+}
+.wordmark em {
+  font-style: italic;
+  font-weight: 400;
+  background: linear-gradient(110deg, var(--lavender) 0%, var(--bone) 40%, var(--cream) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.mark {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--lavender);
+  opacity: .85;
+}
+
+.headline {
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3.2vw + 1vh, 3.4rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  max-width: 20ch;
+}
+.headline em {
+  font-style: italic;
+  font-weight: 400;
+  background: linear-gradient(110deg, var(--lavender) 0%, var(--bone) 40%, var(--cream) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.countdown-wrap {
+  position: relative;
+  width: 100%;
+  display: flex; justify-content: center;
+}
+.countdown-glow {
+  position: absolute; inset: -30% -10%;
+  background: radial-gradient(ellipse at center, rgba(123,63,228,.3), transparent 65%);
+  pointer-events: none; z-index: -1;
+}
+.launch-countdown {
+  display: inline-flex; flex-direction: column; gap: clamp(.6rem, 1.6vh, 1rem);
+  width: min(100%, 560px);
+  padding: clamp(1rem, 2.2vh, 1.6rem) 1.6rem;
+  border: 1px solid rgba(212,175,106,.3);
+  border-left: 2px solid var(--gold);
+  background: rgba(5,1,6,.5);
+  backdrop-filter: blur(10px);
+  border-radius: 4px;
+}
+.launch-countdown-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+}
+.launch-countdown-title {
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--cream);
+}
+.launch-countdown-date {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .08em;
+  color: var(--mist); text-transform: uppercase;
+}
+.countdown-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: .65rem;
+}
+.countdown-unit {
+  display: flex; flex-direction: column; gap: .25rem;
+  min-width: 0; text-align: center;
+  padding: clamp(.55rem, 1.4vh, .9rem) .4rem clamp(.4rem, .8vh, .55rem);
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(196,166,255,.14);
+  border-radius: 3px;
+}
+.countdown-value {
+  font-family: var(--display); font-size: clamp(1.9rem, 2vw + 2vh, 3.4rem);
+  line-height: 1; color: var(--bone); font-variant-numeric: tabular-nums;
+}
+.countdown-label {
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .12em;
+  color: var(--faint); text-transform: uppercase;
+}
+.launch-countdown-ended .countdown-value { color: var(--cream); }
+
+.sub {
+  font-size: clamp(.85rem, .8vw + .8vh, 1.05rem);
+  font-weight: 300;
+  color: var(--mist);
+  max-width: 46ch;
+  line-height: 1.55;
+}
+
+@media (max-width: 560px) {
+  .launch-countdown { padding: 1rem; }
+  .launch-countdown-head { display: block; }
+  .launch-countdown-date { display: block; margin-top: .35rem; }
+  .countdown-grid { gap: .4rem; }
+  .countdown-unit { padding-inline: .2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<main class="stage">
+  <p class="mark">Cellular Longevity &middot; Switzerland</p>
+  <p class="wordmark"><em>ZÉLL-V</em> NMN Plus</p>
+  <h1 class="headline">The Swiss <em>Masterpiece</em> in Longevity is almost here.</h1>
+
+  <div class="countdown-wrap">
+    <div class="countdown-glow" aria-hidden="true"></div>
+    <div class="launch-countdown" id="launchCountdown" aria-label="Countdown to the ZÉLL-V NMN Plus launch">
+      <div class="launch-countdown-head">
+        <span class="launch-countdown-title">NMN Plus Launching In</span>
+        <span class="launch-countdown-date">06 September 2026 &middot; 8:00 PM &middot; Malaysia time</span>
+      </div>
+      <div class="countdown-grid" role="timer" aria-live="polite">
+        <div class="countdown-unit"><strong class="countdown-value" id="countdownDays">00</strong><span class="countdown-label">Days</span></div>
+        <div class="countdown-unit"><strong class="countdown-value" id="countdownHours">00</strong><span class="countdown-label">Hours</span></div>
+        <div class="countdown-unit"><strong class="countdown-value" id="countdownMinutes">00</strong><span class="countdown-label">Min</span></div>
+        <div class="countdown-unit"><strong class="countdown-value" id="countdownSeconds">00</strong><span class="countdown-label">Sec</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="sub">Four premium ingredients. One synergistic formula. Engineered for unmatched purity, bioavailability, and deep cellular restoration.</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  const launchCountdown = document.getElementById('launchCountdown');
+  const countdownParts = {
+    days: document.getElementById('countdownDays'),
+    hours: document.getElementById('countdownHours'),
+    minutes: document.getElementById('countdownMinutes'),
+    seconds: document.getElementById('countdownSeconds')
+  };
+  const launchDate = new Date('2026-09-06T20:00:00+08:00');
+  let countdownTimer;
+  function updateLaunchCountdown() {
+    const remaining = Math.max(0, launchDate.getTime() - Date.now());
+    const totalSeconds = Math.floor(remaining / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    countdownParts.days.textContent = String(days).padStart(2, '0');
+    countdownParts.hours.textContent = String(hours).padStart(2, '0');
+    countdownParts.minutes.textContent = String(minutes).padStart(2, '0');
+    countdownParts.seconds.textContent = String(seconds).padStart(2, '0');
+    if (remaining === 0) {
+      launchCountdown.classList.add('launch-countdown-ended');
+      launchCountdown.querySelector('.launch-countdown-title').textContent = 'NMN Plus is now available';
+      clearInterval(countdownTimer);
+    }
+  }
+  updateLaunchCountdown();
+  countdownTimer = setInterval(updateLaunchCountdown, 1000);
+})();
+</script>
+</body>
+</html>
